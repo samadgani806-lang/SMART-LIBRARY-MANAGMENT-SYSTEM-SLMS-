@@ -1,3 +1,4 @@
+from SERVICES.RETURN_BOOK import *
 from UTILES.ABOUT_US import *
 from UTILES.CONSTANT import *
 from config import MEMBERS_FILE
@@ -35,7 +36,7 @@ while True:
    elif  choice  == "3":
       print ("Borrow Book")
    elif choice  == "4":
-      print ("Return Book")
+        return_book_menu
    elif choice  == "5":
       print ("Search")
    elif choice  == "7":

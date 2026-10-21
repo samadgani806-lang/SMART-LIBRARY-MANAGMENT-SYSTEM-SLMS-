@@ -1,3 +1,4 @@
+from SERVICES.RETURN_BOOK import return_book
 from config import *
 from SERVICES.EDIT_BOOK_SERVICE import *
 from SERVICES.EDIT_MEMBER_SERVICE import *
@@ -115,3 +116,22 @@ def member_management_menu():
 
 
 
+def return_book_menu():
+ while True: 
+         print ("RETURN BOOK MENU")
+         print ("-"* 40)
+
+         print ("1. Return Book")
+         print ("2. Back")
+
+         choice = input( " Choose an Option: " )
+    
+         if choice == "1":
+            return_book()
+
+         elif choice == "2":
+              break
+         else:
+            print("\nInvalid Option.")
+
+         input("\nPress Enter to continue...")

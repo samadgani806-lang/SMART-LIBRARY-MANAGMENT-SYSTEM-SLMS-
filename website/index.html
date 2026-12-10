@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SLMS — Smart Library Management System · Prototype download</title>
+  <meta name="description" content="Download the SLMS prototype: a terminal-native library management engine built in pure Python on a flat JSON storage layer. No dependencies, no server, no ceremony." />
+  <meta name="theme-color" content="#F9FAFB" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- Peripheral HUD -->
+  <p class="hud hud--tl" aria-hidden="true">SLMS <span class="hud__sep">//</span> PROTOTYPE DISTRIBUTION</p>
+  <p class="hud hud--tr" aria-hidden="true">BUILD <span data-field="build-date">—</span> <span class="hud__sep">·</span> v<span data-field="version">—</span></p>
+  <p class="hud hud--bl" aria-hidden="true"><span class="hud__dot"></span> SYSTEM READY <span class="hud__sep">·</span> <span data-field="file-count">—</span> FILES</p>
+  <p class="hud hud--br" aria-hidden="true">SHA-256 <span data-field="sha256-short">—</span></p>
+
+  <header class="site-header">
+    <a class="brand" href="#top">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1" />
+        <path d="M1 9h30M1 23h30M9 1v30M23 1v30" stroke="currentColor" stroke-width="0.5" opacity=".55" />
+        <rect x="9" y="9" width="6" height="6" fill="#2563EB" />
+      </svg>
+      <span class="brand__text">
+        <span class="brand__name">SLMS</span>
+        <span class="brand__sub">Smart Library Management System</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#specs">Specs</a>
+      <a href="#blueprint">Blueprint</a>
+      <a href="#telemetry">Telemetry</a>
+    </nav>
+    <div class="header-actions">
+      <span class="chip">v<span data-field="version">—</span> <span class="chip__tag">BETA</span></span>
+      <a class="btn btn--ghost" href="#download">Download</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 01 · Deployment terminal -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__main">
+        <p class="kicker">Prototype distribution <span class="kicker__num">001</span></p>
+        <h1 id="hero-title">Smart Library <span>Management System</span></h1>
+        <p class="lede">
+          A terminal-native library engine: catalogue books, register members, track circulation.
+          Built in pure Python on a flat JSON storage layer — no server, no dependencies, no ceremony.
+        </p>
+        <dl class="meta-strip">
+          <div><dt>Runtime</dt><dd>Python 3.8+</dd></div>
+          <div><dt>Interface</dt><dd>Terminal / CLI</dd></div>
+          <div><dt>Storage</dt><dd>Flat JSON</dd></div>
+          <div><dt>Dependencies</dt><dd>None</dd></div>
+        </dl>
+      </div>
+
+      <figure class="wireframe">
+          <div class="wireframe__frame">
+            <img class="wireframe__photo" src="/assets/img/prism.jpg" alt="" aria-hidden="true" />
+            <svg class="wireframe__svg" viewBox="0 0 680 500" role="img" aria-label="Exploded wireframe: the terminal menu layer, the service layer and the JSON storage layer, connected by dashed vertical links.">
+              <defs>
+                <pattern id="microgrid" width="16" height="16" patternUnits="userSpaceOnUse">
+                  <path d="M16 0H0V16" fill="none" stroke="#0F172A" stroke-opacity="0.07" stroke-width="1" />
+                </pattern>
+              </defs>
+              <rect width="680" height="500" fill="url(#microgrid)" opacity="0.6" />
+
+              <path class="wire-link" d="M300 202V218" />
+              <path class="wire-link" d="M300 342V354" />
+
+              <!-- VIEW LAYER -->
+              <g class="wire-plane" transform="translate(70 70) skewY(-5)">
+                <rect width="420" height="150" class="wire-box" />
+                <path d="M0 28H420" class="wire-hair" />
+                <circle cx="14" cy="14" r="2.6" class="wire-dot" />
+                <circle cx="26" cy="14" r="2.6" class="wire-dot" />
+                <circle cx="38" cy="14" r="2.6" class="wire-dot" />
+                <text x="58" y="18" class="wire-label">SLMS // MAIN MENU</text>
+                <g class="wire-rows">
+                  <rect x="16" y="46" width="8" height="8" />
+                  <text x="34" y="54">1  BOOK MANAGEMENT</text>
+                  <rect x="16" y="66" width="8" height="8" />
+                  <text x="34" y="74">2  MEMBER MANAGEMENT</text>
+                  <rect x="16" y="86" width="8" height="8" />
+                  <text x="34" y="94">3  BORROW BOOK</text>
+                  <rect x="16" y="106" width="8" height="8" />
+                  <text x="34" y="114">4  RETURN BOOK</text>
+                  <rect x="16" y="126" width="8" height="8" />
+                  <text x="34" y="134">5  SEARCH</text>
+                </g>
+                <rect x="330" y="44" width="70" height="88" class="wire-box" />
+                <text x="340" y="62" class="wire-label wire-label--dim">INPUT</text>
+                <path d="M340 76h50M340 88h38M340 100h44M340 112h30" class="wire-hair" />
+              </g>
+
+              <!-- SERVICE LAYER -->
+              <g class="wire-plane" transform="translate(92 240) skewY(-5)">
+                <rect width="400" height="120" class="wire-box" />
+                <path d="M0 26H400" class="wire-hair" />
+                <text x="16" y="17" class="wire-label">SERVICES // BUSINESS LOGIC</text>
+                <g class="wire-rows">
+                  <rect x="16" y="42" width="104" height="24" />
+                  <rect x="132" y="42" width="104" height="24" />
+                  <rect x="248" y="42" width="104" height="24" />
+                  <rect x="16" y="76" width="104" height="24" />
+                  <rect x="132" y="76" width="104" height="24" />
+                  <rect x="248" y="76" width="104" height="24" />
+                </g>
+                <circle class="wire-node" cx="184" cy="54" r="4" />
+                <path class="wire-link wire-link--blue" d="M184 58V70" />
+              </g>
+
+              <!-- STORAGE LAYER -->
+              <g class="wire-plane" transform="translate(114 372) skewY(-5)">
+                <rect width="380" height="96" class="wire-box" />
+                <path d="M0 24H380" class="wire-hair" />
+                <text x="16" y="16" class="wire-label">DATABASE // FLAT JSON</text>
+                <g class="wire-rows">
+                  <rect x="16" y="38" width="150" height="42" />
+                  <text x="28" y="63">books.json</text>
+                  <rect x="180" y="38" width="150" height="42" />
+                  <text x="192" y="63">members.json</text>
+                </g>
+              </g>
+
+              <!-- Callouts -->
+              <g class="wire-callouts">
+                <path d="M498 100h34" class="wire-leader" />
+                <text x="540" y="96" class="wire-callout">VIEW</text>
+                <text x="540" y="110" class="wire-callout-sub">MENU ROUTER</text>
+
+                <path d="M500 262h32" class="wire-leader" />
+                <text x="540" y="258" class="wire-callout">SERVICE</text>
+                <text x="540" y="272" class="wire-callout-sub">JSON WRITES</text>
+
+                <path d="M502 396h30" class="wire-leader" />
+                <text x="540" y="392" class="wire-callout">STORAGE</text>
+                <text x="540" y="406" class="wire-callout-sub">FLAT FILES</text>
+              </g>
+            </svg>
+            <span class="wireframe__tick wireframe__tick--tl"></span>
+            <span class="wireframe__tick wireframe__tick--tr"></span>
+            <span class="wireframe__tick wireframe__tick--bl"></span>
+            <span class="wireframe__tick wireframe__tick--br"></span>
+          </div>
+          <figcaption class="wireframe__caption">
+            <span>Fig. 01 — System stack, exploded</span>
+            <span class="mono">3 LAYERS · 0 DEPENDENCIES</span>
+          </figcaption>
+      </figure>
+
+      <aside class="specs" id="specs" aria-labelledby="specs-title">
+        <div class="module">
+          <div class="module__bar">
+            <span class="module__led" aria-hidden="true"></span>
+            <span>Command module</span>
+            <span class="module__state">READY</span>
+          </div>
+          <div class="module__body">
+            <h2 class="module__title" id="specs-title">Deployment terminal</h2>
+            <p class="module__note">Compatibility detected on this machine:</p>
+
+            <ul class="os-list">
+              <li data-os="macos"><span class="os-list__name">macOS</span><span class="os-list__state">SUPPORTED</span></li>
+              <li data-os="windows"><span class="os-list__name">Windows</span><span class="os-list__state">SUPPORTED</span></li>
+              <li data-os="linux"><span class="os-list__name">Linux</span><span class="os-list__state">SUPPORTED</span></li>
+            </ul>
+
+            <dl class="spec-list">
+              <div><dt>Version</dt><dd class="mono" data-field="version">—</dd></div>
+              <div><dt>Build</dt><dd class="mono" data-field="build-date">—</dd></div>
+              <div><dt>Archive</dt><dd class="mono" data-field="size">—</dd></div>
+              <div><dt>Source lines</dt><dd class="mono" data-field="loc">—</dd></div>
+              <div class="spec-list__wide">
+                <dt>SHA-256</dt>
+                <dd class="mono spec-list__hash">
+                  <span data-field="sha256-short">—</span>
+                  <button class="copy" type="button" data-copy-checksum>Copy</button>
+                </dd>
+              </div>
+            </dl>
+
+            <a class="download-btn" href="/download/slms-prototype.zip" download data-download>
+              <span class="download-btn__label">Download prototype</span>
+              <span class="download-btn__sub mono">slms-prototype.zip · <span data-field="size">—</span></span>
+            </a>
+
+            <p class="status-line" id="download-status" role="status" aria-live="polite"></p>
+
+            <p class="beta-note">
+              <span class="beta-note__tag">Beta</span>
+              Circulation, search, reports and backup are still under test. Evaluate on a copy of your data.
+            </p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 02 · Feature blueprint -->
+    <section class="blueprint" id="blueprint" aria-labelledby="blueprint-title">
+      <header class="section-head">
+        <p class="section-label"><span>02</span> Feature blueprint</p>
+        <h2 id="blueprint-title">Exploded view of the engine</h2>
+        <p class="section-lede">Select a module to light up its layer and read the logic that runs it — pulled live from this build's source.</p>
+      </header>
+
+      <div class="blueprint__grid">
+        <ol class="feature-list">
+          <li>
+            <button class="feature is-active" type="button" aria-pressed="true" data-layer="view" data-source="SERVICES/BOOK_SERVICE.py">
+              <span class="feature__index mono">01</span>
+              <span class="feature__body">
+                <span class="feature__name">Book management</span>
+                <span class="feature__desc">Add, view, edit and delete catalogue records.</span>
+              </span>
+              <span class="feature__status feature__status--done mono">IMPLEMENTED</span>
+            </button>
+          </li>
+          <li>
+            <button class="feature" type="button" aria-pressed="false" data-layer="view" data-source="SERVICES/MEMBER_SERVICE.py">
+              <span class="feature__index mono">02</span>
+              <span class="feature__body">
+                <span class="feature__name">Member registry</span>
+                <span class="feature__desc">Register students by class, age and branch.</span>
+              </span>
+              <span class="feature__status feature__status--done mono">IMPLEMENTED</span>
+            </button>
+          </li>
+          <li>
+            <button class="feature" type="button" aria-pressed="false" data-layer="service" data-source="SERVICES/RETURN_BOOK.py">
+              <span class="feature__index mono">03</span>
+              <span class="feature__body">
+                <span class="feature__name">Circulation</span>
+                <span class="feature__desc">Borrow flow is stubbed; return removes a record.</span>
+              </span>
+              <span class="feature__status feature__status--wip mono">PARTIAL</span>
+            </button>
+          </li>
+          <li>
+            <button class="feature" type="button" aria-pressed="false" data-layer="storage" data-source="SERVICES/STORAGE_SERVICE.py">
+              <span class="feature__index mono">04</span>
+              <span class="feature__body">
+                <span class="feature__name">Storage engine</span>
+                <span class="feature__desc">Reads and writes indented JSON with a safe fallback.</span>
+              </span>
+              <span class="feature__status feature__status--stable mono">STABLE</span>
+            </button>
+          </li>
+          <li>
+            <button class="feature" type="button" aria-pressed="false" data-layer="service" data-source="UTILES/ID_GENERATOR.py">
+              <span class="feature__index mono">05</span>
+              <span class="feature__body">
+                <span class="feature__name">ID generator</span>
+                <span class="feature__desc">Sequential BK / MB identifiers from the highest record.</span>
+              </span>
+              <span class="feature__status feature__status--stable mono">STABLE</span>
+            </button>
+          </li>
+        </ol>
+
+        <div class="blueprint__view">
+          <div class="exploded">
+            <img class="exploded__photo" src="/assets/img/titanium.jpg" alt="" aria-hidden="true" />
+            <svg class="exploded__svg" viewBox="0 0 560 400" role="img" aria-label="Three exploded layers: view, service and storage. The layer of the selected module is highlighted.">
+              <path class="ex-link" d="M250 150V158M250 262V270" />
+              <g class="ex-layer is-active" data-layer="view" transform="translate(60 50) skewY(-4)">
+                <rect width="380" height="70" class="ex-box" />
+                <text x="14" y="20" class="ex-label">VIEW</text>
+                <path d="M14 34h150M14 46h110M14 58h130" class="ex-hair" />
+                <circle cx="352" cy="20" r="3" class="ex-node" />
+              </g>
+              <g class="ex-layer" data-layer="service" transform="translate(80 162) skewY(-4)">
+                <rect width="360" height="70" class="ex-box" />
+                <text x="14" y="20" class="ex-label">SERVICE</text>
+                <g class="ex-cells">
+                  <rect x="14" y="32" width="64" height="22" />
+                  <rect x="88" y="32" width="64" height="22" />
+                  <rect x="162" y="32" width="64" height="22" />
+                  <rect x="236" y="32" width="64" height="22" />
+                </g>
+              </g>
+              <g class="ex-layer" data-layer="storage" transform="translate(100 274) skewY(-4)">
+                <rect width="340" height="70" class="ex-box" />
+                <text x="14" y="20" class="ex-label">STORAGE</text>
+                <rect x="14" y="32" width="110" height="24" class="ex-cell" />
+                <rect x="134" y="32" width="110" height="24" class="ex-cell" />
+              </g>
+              <g class="ex-callouts">
+                <path d="M450 82h24" class="ex-leader" />
+                <text x="482" y="86" class="ex-callout">INPUT</text>
+                <path d="M450 194h24" class="ex-leader" />
+                <text x="482" y="198" class="ex-callout">LOGIC</text>
+                <path d="M450 306h24" class="ex-leader" />
+                <text x="482" y="310" class="ex-callout">STATE</text>
+              </g>
+            </svg>
+          </div>
+
+          <figure class="code-panel">
+            <figcaption class="code-panel__bar">
+              <span class="mono" id="code-path">SERVICES/BOOK_SERVICE.py</span>
+              <span class="mono code-panel__meta" id="code-meta">—</span>
+            </figcaption>
+            <pre class="code-panel__body" tabindex="0" aria-label="Source excerpt for the selected module"><code id="code-body">Loading source…</code></pre>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · Telemetry -->
+    <section class="telemetry" id="telemetry" aria-labelledby="telemetry-title">
+      <header class="section-head">
+        <p class="section-label"><span>03</span> Telemetry</p>
+        <h2 id="telemetry-title">System requirements</h2>
+        <p class="section-lede">Everything the prototype needs to run. It is a terminal program, so the bar is deliberately low.</p>
+      </header>
+
+      <div class="req-scroller" role="list" aria-label="System requirements">
+        <article class="req-card" role="listitem">
+          <p class="req-card__index mono">01</p>
+          <h3>Operating system</h3>
+          <dl>
+            <div><dt>Minimum</dt><dd>Windows 10 · macOS 11 · Linux</dd></div>
+            <div><dt>Notes</dt><dd>Any POSIX terminal works</dd></div>
+          </dl>
+        </article>
+        <article class="req-card" role="listitem">
+          <p class="req-card__index mono">02</p>
+          <h3>Runtime</h3>
+          <dl>
+            <div><dt>Minimum</dt><dd>Python 3.8+</dd></div>
+            <div><dt>Notes</dt><dd>Standard library only</dd></div>
+          </dl>
+        </article>
+        <article class="req-card" role="listitem">
+          <p class="req-card__index mono">03</p>
+          <h3>Memory</h3>
+          <dl>
+            <div><dt>Typical</dt><dd>~20 MB RSS</dd></div>
+            <div><dt>Notes</dt><dd>JSON held in memory</dd></div>
+          </dl>
+        </article>
+        <article class="req-card" role="listitem">
+          <p class="req-card__index mono">04</p>
+          <h3>Storage</h3>
+          <dl>
+            <div><dt>Archive</dt><dd data-field="size">—</dd></div>
+            <div><dt>Notes</dt><dd>Two flat JSON files</dd></div>
+          </dl>
+        </article>
+        <article class="req-card" role="listitem">
+          <p class="req-card__index mono">05</p>
+          <h3>Terminal</h3>
+          <dl>
+            <div><dt>Minimum</dt><dd>80 × 24 characters</dd></div>
+            <div><dt>Notes</dt><dd>Clears via clear / cls</dd></div>
+          </dl>
+        </article>
+        <article class="req-card" role="listitem">
+          <p class="req-card__index mono">06</p>
+          <h3>Network</h3>
+          <dl>
+            <div><dt>Required</dt><dd>None</dd></div>
+            <div><dt>Notes</dt><dd>Fully offline, no telemetry</dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <div class="ticker" id="ticker">
+        <div class="ticker__head">
+          <span class="ticker__title mono"><span class="ticker__led" aria-hidden="true"></span> Live build log</span>
+          <span class="mono ticker__cmd">git log --oneline -5</span>
+        </div>
+        <div class="ticker__viewport">
+          <ul class="ticker__track" id="build-log" aria-label="Last five commits to the prototype">
+            <li class="ticker__item"><span class="mono ticker__hash">—</span><span class="mono ticker__date">—</span><span class="ticker__subject">Reading commit history…</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 04 · Protocol -->
+  <footer class="protocol" id="download" aria-labelledby="download-title">
+    <div class="protocol__head">
+      <p class="section-label"><span>04</span> Protocol</p>
+      <h2 id="download-title" class="protocol__title">Take the prototype.</h2>
+    </div>
+
+    <a class="mega-download" href="/download/slms-prototype.zip" download data-download>
+      <span class="mega-download__text">Download prototype</span>
+      <span class="mega-download__meta mono">slms-prototype.zip · <span data-field="size">—</span> · sha-256 <span data-field="sha256-short">—</span></span>
+    </a>
+
+    <div class="protocol__cols">
+      <div>
+        <h3>Distribution</h3>
+        <p>Prototype archive provided as-is for evaluation. Not a release build; back up <span class="mono">DATABASE/*.json</span> before destructive operations.</p>
+      </div>
+      <div>
+        <h3>Provenance</h3>
+        <dl>
+          <div><dt>Commit</dt><dd class="mono" data-field="commit-short">—</dd></div>
+          <div><dt>Revision</dt><dd class="mono" data-field="build-date">—</dd></div>
+          <div><dt>Files</dt><dd class="mono" data-field="file-count">—</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>Authorship</h3>
+        <p>Developed by Samad Ganikale &amp; Mr Stephan. Built for the school library floor, in Python.</p>
+      </div>
+    </div>
+
+    <div class="protocol__bottom">
+      <span>© 2026 SLMS</span>
+      <span>No analytics · no cookies · no tracking</span>
+      <span>v<span data-field="version">—</span> · Beta</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
